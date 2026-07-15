@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verus Sign — Sistema Visual v0.1 + Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bond:#F2F1EC;
+  --bond-deep:#E9E7DE;
+  --ink:#16221D;
+  --ink-60:rgba(22,34,29,.6);
+  --ink-35:rgba(22,34,29,.35);
+  --ink-15:rgba(22,34,29,.15);
+  --seal:#1E5C48;
+  --seal-soft:rgba(30,92,72,.12);
+  --verdigris:#4A9B8C;
+  --wax:#B3402F;
+  --wax-soft:rgba(179,64,47,.1);
+  --caslon:'Libre Caslon Text',serif;
+  --franklin:'Libre Franklin',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#DDDBD2;font-family:var(--franklin);color:var(--ink);padding:48px 24px 120px}
+
+/* ===== BOARD CHROME (anotaciones del design board, no del producto) ===== */
+.board{max-width:1180px;margin:0 auto}
+.board-head{margin-bottom:56px}
+.board-head .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--seal);text-transform:uppercase}
+.board-head h1{font-family:var(--caslon);font-size:40px;font-weight:400;margin:10px 0 6px}
+.board-head p{font-size:14px;color:var(--ink-60);max-width:640px;line-height:1.6}
+.board-section{margin-bottom:72px}
+.board-label{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--ink-35);padding-bottom:10px;margin-bottom:28px}
+.board-label .num{font-family:var(--mono);font-size:12px;color:var(--seal)}
+.board-label h2{font-family:var(--caslon);font-size:22px;font-weight:400}
+.board-label .note{margin-left:auto;font-size:12px;color:var(--ink-60);font-family:var(--mono)}
+.annot{font-size:12px;color:var(--ink-60);line-height:1.6;max-width:560px;margin-top:10px}
+.annot strong{color:var(--ink);font-weight:600}
+
+/* ===== 1. PALETA ===== */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.swatch{border:1px solid var(--ink-15);background:var(--bond)}
+.swatch .chip{height:110px;position:relative}
+.swatch .meta{padding:12px 14px}
+.swatch .meta .name{font-family:var(--mono);font-size:12px;letter-spacing:.08em;font-weight:500}
+.swatch .meta .hex{font-family:var(--mono);font-size:11px;color:var(--ink-60);margin-top:2px}
+.swatch .meta .use{font-size:11.5px;color:var(--ink-60);margin-top:8px;line-height:1.5}
+
+/* ===== 2. TIPOGRAFÍA ===== */
+.type-spec{background:var(--bond);border:1px solid var(--ink-15);padding:36px 40px;display:grid;gap:34px}
+.type-row{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:baseline;border-bottom:1px dashed var(--ink-15);padding-bottom:30px}
+.type-row:last-child{border-bottom:none;padding-bottom:0}
+.type-row .role{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--seal);line-height:1.8}
+.type-row .role em{display:block;font-style:normal;color:var(--ink-60);text-transform:none;letter-spacing:0;font-size:11px;margin-top:6px;font-family:var(--franklin)}
+.spec-display{font-family:var(--caslon);font-size:42px;line-height:1.15;font-weight:400}
+.spec-body{font-size:16px;line-height:1.65;max-width:540px}
+.spec-mono{font-family:var(--mono);font-size:15px;letter-spacing:.04em}
+
+/* ===== 3. GRABADO ===== */
+.engrave-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.engrave-card{background:var(--bond);border:1px solid var(--ink-15);padding:26px 28px}
+.engrave-card h3{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--seal);margin-bottom:16px}
+.engrave-card p{font-size:12.5px;color:var(--ink-60);line-height:1.6;margin-top:14px}
+.hatch-demo{height:64px;display:flex}
+.hatch-demo>div{flex:1}
+.h10{background:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 10px)}
+.h25{background:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 5px)}
+.h50{background:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,var(--ink) 0 1px,transparent 1px 6px)}
+.h75{background:repeating-linear-gradient(45deg,var(--ink) 0 1.2px,transparent 1.2px 2.6px),repeating-linear-gradient(-45deg,var(--ink) 0 1px,transparent 1px 3px)}
+.guilloche-band{width:100%;height:44px;color:var(--seal)}
+.sigline-demo{margin-top:6px;padding:26px 8px 8px;border-bottom:1.5px solid var(--ink);position:relative;font-family:var(--mono);font-size:14px;color:var(--ink-35)}
+.sigline-demo .x{position:absolute;left:-2px;bottom:6px;font-family:var(--caslon);font-style:italic;font-size:20px;color:var(--ink)}
+.sigline-demo span{padding-left:26px}
+
+/* ===== MOCKUP FRAMES ===== */
+.frames{display:grid;gap:40px}
+.frame{background:var(--bond);border:1px solid var(--ink-35);box-shadow:0 2px 0 var(--ink-15)}
+.frame-tag{display:flex;gap:12px;align-items:baseline;padding:9px 14px;border-bottom:1px solid var(--ink-15);background:var(--bond-deep)}
+.frame-tag .id{font-family:var(--mono);font-size:11px;color:var(--seal);font-weight:500}
+.frame-tag .t{font-size:12px;color:var(--ink-60)}
+.frame-body{padding:0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}.engrave-grid{grid-template-columns:1fr}.type-row{grid-template-columns:1fr;gap:10px}}
+
+/* ===== PRODUCT UI (dentro de los frames) ===== */
+.ui{font-family:var(--franklin);color:var(--ink)}
+.ui .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--seal)}
+.ui h1{font-family:var(--caslon);font-weight:400}
+.ui h2{font-family:var(--caslon);font-weight:400}
+.ui .fine{font-size:11px;color:var(--ink-60);line-height:1.6}
+.ui .btn{display:inline-block;background:var(--seal);color:var(--bond);font-family:var(--franklin);font-weight:500;font-size:14px;padding:13px 26px;border:none;cursor:pointer;letter-spacing:.02em}
+.ui .btn.ghost{background:transparent;color:var(--seal);border:1px solid var(--seal)}
+.ui .link{color:var(--seal);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.ui .clause-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.ui .clause-head .sec{font-family:var(--caslon);font-size:20px;color:var(--seal)}
+.ui .clause-head h2{font-size:26px}
+.ui .rule{border:none;border-top:1px solid var(--ink-15);margin:0}
+
+/* hero */
+.hero{padding:72px 64px 60px;position:relative}
+.hero .inner{max-width:820px;margin:0 auto;text-align:center}
+.hero h1{font-size:52px;line-height:1.12;margin:18px 0 16px}
+.hero h1 em{font-style:italic}
+.hero .sub{font-size:16.5px;color:var(--ink-60);line-height:1.6;max-width:560px;margin:0 auto 44px}
+.sig-field{max-width:520px;margin:0 auto;text-align:left}
+.sig-field .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-60);margin-bottom:14px}
+.sig-line{position:relative;border-bottom:1.5px solid var(--ink);padding:6px 6px 10px 34px}
+.sig-line .x{position:absolute;left:2px;bottom:8px;font-family:var(--caslon);font-style:italic;font-size:24px}
+.sig-line input{width:100%;border:none;background:transparent;outline:none;font-family:var(--mono);font-size:16px;letter-spacing:.06em;color:var(--ink)}
+.sig-line input::placeholder{color:var(--ink-35)}
+.sig-meta{display:flex;justify-content:space-between;margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--ink-60)}
+.hero .cta-row{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:34px}
+.hero .fine{max-width:460px;margin:26px auto 0;text-align:center}
+
+/* education panels */
+.edu{padding:56px 64px}
+.edu .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.panel{border:1px solid var(--ink-15);padding:26px 24px;background:#F6F5F0}
+.panel .pn{font-family:var(--caslon);font-size:15px;color:var(--seal);margin-bottom:14px}
+.panel h3{font-family:var(--caslon);font-size:19px;font-weight:400;line-height:1.3;margin-bottom:10px}
+.panel p{font-size:13px;color:var(--ink-60);line-height:1.6}
+.panel .privacy{margin-top:14px;padding:10px 12px;background:var(--seal-soft);font-size:12px;line-height:1.55;color:var(--seal)}
+
+/* escrow */
+.escrow{padding:56px 64px;background:#F6F5F0;border-top:1px solid var(--ink-15);border-bottom:1px solid var(--ink-15)}
+.escrow .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.escrow svg{width:100%;height:auto}
+.escrow .clause-box{border:1px solid var(--ink-35);background:var(--bond);padding:22px 24px}
+.escrow .clause-box .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--seal);margin-bottom:12px}
+.escrow .clause-box p{font-family:var(--mono);font-size:12.5px;line-height:1.75}
+.escrow .claims{margin-top:22px;display:grid;gap:10px}
+.escrow .claims div{font-size:13px;line-height:1.55;padding-left:18px;position:relative}
+.escrow .claims div::before{content:'§';position:absolute;left:0;color:var(--seal);font-family:var(--caslon)}
+
+/* capabilities */
+.caps{padding:56px 64px}
+.caps .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ink-15);border:1px solid var(--ink-15);margin-top:8px}
+.caps .cell{background:var(--bond);padding:22px;font-size:13.5px;line-height:1.5}
+.caps .cell b{display:block;font-family:var(--caslon);font-weight:400;font-size:16px;margin-bottom:6px}
+
+/* taglines */
+.taglines{padding:56px 64px;background:var(--ink);color:var(--bond)}
+.taglines .eyebrow{color:var(--verdigris)}
+.taglines .line{font-family:var(--caslon);font-size:24px;line-height:1.45;padding:20px 0;border-bottom:1px solid rgba(242,241,236,.14)}
+.taglines .line:last-of-type{border-bottom:none}
+.taglines .line em{font-style:italic;color:var(--verdigris)}
+.taglines .justice{margin-top:26px;font-size:13.5px;color:rgba(242,241,236,.65);line-height:1.7;max-width:620px}
+
+/* lawyer incentive */
+.incentive{padding:56px 64px}
+.incentive .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.incentive h2{font-size:30px;line-height:1.25}
+.incentive p{font-size:14px;line-height:1.7;color:var(--ink-60);margin-top:14px}
+.ledger{border:1px solid var(--ink-35);font-family:var(--mono);font-size:12px}
+.ledger .lrow{display:flex;justify-content:space-between;padding:11px 16px;border-bottom:1px dashed var(--ink-15)}
+.ledger .lrow:last-child{border-bottom:none;background:var(--seal-soft);color:var(--seal);font-weight:500}
+.ledger .lhead{background:var(--bond-deep);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-60)}
+
+/* samples + team + beta strip */
+.samples{padding:56px 64px;background:#F6F5F0;border-top:1px solid var(--ink-15)}
+.sample-card{border:1px solid var(--ink-35);background:var(--bond);padding:24px;max-width:440px;margin-top:8px}
+.sample-card .st{font-family:var(--caslon);font-size:19px;margin-bottom:8px}
+.sample-card p{font-size:13px;color:var(--ink-60);line-height:1.6;margin-bottom:18px}
+.team{padding:48px 64px;display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--ink-15)}
+.team h2{font-size:24px}
+.team p{font-size:13px;color:var(--ink-60);margin-top:6px}
+
+/* invite / forms */
+.center-card{max-width:520px;margin:0 auto;padding:64px 24px 72px}
+.cert{border:1.5px solid var(--ink);padding:8px;background:var(--bond)}
+.cert-inner{border:1px solid var(--ink-35);padding:40px 40px 44px;text-align:center}
+.cert-inner h1{font-size:30px;margin:14px 0 10px}
+.cert-inner .sub{font-size:14px;color:var(--ink-60);line-height:1.6;margin-bottom:32px}
+.field{text-align:left;margin-bottom:20px}
+.field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-60);margin-bottom:8px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--ink-35);background:#FBFAF7;padding:12px 14px;font-family:var(--mono);font-size:14px;color:var(--ink);outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--verdigris);box-shadow:0 0 0 3px rgba(74,155,140,.18)}
+.field textarea{font-family:var(--franklin);font-size:13.5px;line-height:1.6;resize:vertical}
+.field .err{margin-top:8px;font-size:12px;color:var(--wax);background:var(--wax-soft);padding:8px 10px;display:flex;gap:8px}
+.field .err::before{content:'✕';font-family:var(--mono)}
+.choice-grid{display:grid;gap:12px;text-align:left}
+.choice{border:1px solid var(--ink-35);background:var(--bond);padding:18px 20px;cursor:pointer;display:flex;gap:16px;align-items:flex-start}
+.choice:hover{border-color:var(--seal)}
+.choice.sel{border-color:var(--seal);background:var(--seal-soft)}
+.choice .glyph{font-family:var(--caslon);font-size:22px;color:var(--seal);line-height:1}
+.choice b{font-family:var(--caslon);font-weight:400;font-size:16.5px;display:block;margin-bottom:4px}
+.choice p{font-size:12.5px;color:var(--ink-60);line-height:1.55}
+.chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.chip{border:1px solid var(--ink-35);padding:10px 12px;font-size:12.5px;cursor:pointer;background:var(--bond)}
+.chip:hover{border-color:var(--seal)}
+.chip.sel{background:var(--seal);color:var(--bond);border-color:var(--seal)}
+.wide{grid-column:1/-1}
+</style>
+</head>
+<body>
+<div class="board">
+
+  <div class="board-head">
+    <div class="kicker">Verus Sign · Fork del sistema VerusKey · Board interno</div>
+    <h1>Sistema visual v0.1 + mockups del entregable</h1>
+    <p>Misma tecnología, piel opuesta: de terminal criptográfica oscura a documento legal grabado. El ADN compartido con VerusKey son el grabado tipográfico, el Plex Mono para material criptográfico, y la familia verde — aquí como tinta de billete, no como señal neón.</p>
+  </div>
+
+  <!-- ============ 1. PALETA ============ -->
+  <div class="board-section">
+    <div class="board-label"><span class="num">§1</span><h2>Paleta — papel de seguridad</h2><span class="note">5 tokens</span></div>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#F2F1EC;border-bottom:1px solid var(--ink-15)"></div><div class="meta"><div class="name">BOND</div><div class="hex">#F2F1EC</div><div class="use">Fondo base. Papel bond / security paper. Doble lectura: bond = documento y bono del Tesoro.</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#16221D"></div><div class="meta"><div class="name">INK</div><div class="hex">#16221D</div><div class="use">Tinta de grabado. Texto, líneas, hatching. Es el VOID de VerusKey leído como tinta sobre papel.</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#1E5C48"></div><div class="meta"><div class="name">SEAL</div><div class="hex">#1E5C48</div><div class="use">Acento principal. Verde billete americano / Tesoro. No es verde cripto: es moneda grabada.</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#4A9B8C"></div><div class="meta"><div class="name">VERDIGRIS</div><div class="hex">#4A9B8C</div><div class="use">Solo estados interactivos (focus, hover). Eco desaturado del SIGNAL turquesa — el puente con VerusKey.</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#B3402F"></div><div class="meta"><div class="name">WAX</div><div class="hex">#B3402F</div><div class="use">Errores y validación. Rojo lacre — el sello de cera como metáfora legal de atención.</div></div></div>
+    </div>
+    <p class="annot"><strong>Regla de proporción:</strong> BOND domina (~80%), INK estructura, SEAL aparece solo donde hay decisión o firma (CTAs, § de cláusulas, sellos). VERDIGRIS nunca en reposo, solo en interacción. Nada de gradientes: tintas planas, como impresión calcográfica.</p>
+  </div>
+
+  <!-- ============ 2. TIPOGRAFÍA ============ -->
+  <div class="board-section">
+    <div class="board-label"><span class="num">§2</span><h2>Tipografía — tres voces</h2><span class="note">Caslon · Franklin · Plex Mono</span></div>
+    <div class="type-spec">
+      <div class="type-row">
+        <div class="role">Display<em>Libre Caslon Text — Caslon compuso la Declaración de Independencia. Los abogados americanos la reconocen sin saberlo. Itálica para énfasis jurado.</em></div>
+        <div class="spec-display">Your password is <em>your signature.</em></div>
+      </div>
+      <div class="type-row">
+        <div class="role">Cuerpo<em>Libre Franklin — sans institucional americana. Neutral, gubernamental, sin trendiness tech.</em></div>
+        <div class="spec-body">An intelligent contract executes itself under the rules you wrote. Nothing is sent to any AI provider — a legal-language model runs entirely in your browser, and only your key can open it.</div>
+      </div>
+      <div class="type-row">
+        <div class="role">Criptográfico<em>IBM Plex Mono — heredado de VerusKey. Exclusivo para contraseñas, cláusulas ejecutables, hashes y metadatos.</em></div>
+        <div class="spec-mono">Kx7#mQ9$vL2@pW5!nR8&amp;Tz — 22 chars · entropy 131 bits</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 3. GRABADO ============ -->
+  <div class="board-section">
+    <div class="board-label"><span class="num">§3</span><h2>Lenguaje de grabado — adaptación</h2><span class="note">hereda + suma</span></div>
+    <div class="engrave-grid">
+      <div class="engrave-card">
+        <h3>Hatching — tinta sobre papel</h3>
+        <div class="hatch-demo"><div class="h10"></div><div class="h25"></div><div class="h50"></div><div class="h75"></div></div>
+        <p>Se hereda de VerusKey pero invertido: líneas de INK sobre BOND. Cuatro densidades (10 / 25 / 50 / 75%). Se usa para volumen en ilustraciones y fondos de sección — nunca detrás de texto de lectura.</p>
+      </div>
+      <div class="engrave-card">
+        <h3>Guilloché — nuevo, exclusivo de Sign</h3>
+        <svg class="guilloche-band" viewBox="0 0 600 44" fill="none" stroke="currentColor" stroke-width="0.8" preserveAspectRatio="none">
+          <path d="M0,22 Q25,2 50,22 T100,22 T150,22 T200,22 T250,22 T300,22 T350,22 T400,22 T450,22 T500,22 T550,22 T600,22"/>
+          <path d="M0,22 Q25,42 50,22 T100,22 T150,22 T200,22 T250,22 T300,22 T350,22 T400,22 T450,22 T500,22 T550,22 T600,22"/>
+          <path d="M-25,22 Q0,4 25,22 T75,22 T125,22 T175,22 T225,22 T275,22 T325,22 T375,22 T425,22 T475,22 T525,22 T575,22 T625,22"/>
+          <path d="M-25,22 Q0,40 25,22 T75,22 T125,22 T175,22 T225,22 T275,22 T325,22 T375,22 T425,22 T475,22 T525,22 T575,22 T625,22"/>
+          <path d="M0,22 Q12,10 25,22 T50,22 T75,22 T100,22 T125,22 T150,22 T175,22 T200,22 T225,22 T250,22 T275,22 T300,22 T325,22 T350,22 T375,22 T400,22 T425,22 T450,22 T475,22 T500,22 T525,22 T550,22 T575,22 T600,22" opacity=".5"/>
+          <path d="M0,22 Q12,34 25,22 T50,22 T75,22 T100,22 T125,22 T150,22 T175,22 T200,22 T225,22 T250,22 T275,22 T300,22 T325,22 T350,22 T375,22 T400,22 T425,22 T450,22 T475,22 T500,22 T525,22 T550,22 T575,22 T600,22" opacity=".5"/>
+        </svg>
+        <p>Bordes de seguridad de billetes y certificados. Uso: bandas divisorias entre actos de la landing y marco del certificado de invitación. Siempre en SEAL o INK, trazo fino, nunca relleno.</p>
+      </div>
+      <div class="engrave-card">
+        <h3>Elemento firma — la línea de firma</h3>
+        <div class="sigline-demo"><span class="x">×</span><span>Enter your 22-character key</span></div>
+        <p>El campo de contraseña ES una línea de firma de contrato. La "×" caligráfica en Caslon itálica. Materializa literalmente "your password, your identity". Es el único elemento con licencia teatral — todo lo demás queda sobrio.</p>
+      </div>
+      <div class="engrave-card">
+        <h3>Qué NO hereda de VerusKey</h3>
+        <p style="margin-top:0">— La materialización ASCII del agente (pertenece al track de agentes, congelado por Rodrigo).<br><br>— El turquesa saturado de contexto "sell": aquí incluso el hero es sobrio; el drama lo pone Caslon, no el color.<br><br>— Bordes que se disuelven: en Sign los bordes son firmes y cerrados — un contrato no se disuelve.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 4. MOCKUPS ============ -->
+  <div class="board-section">
+    <div class="board-label"><span class="num">§4</span><h2>Mockups — entregable completo</h2><span class="note">M1–M5 · mid-fi</span></div>
+
+    <div class="frames">
+
+      <!-- M1 LANDING -->
+      <div class="frame">
+        <div class="frame-tag"><span class="id">M1</span><span class="t">Landing completa — hero, educación, escrow, capacidades, taglines, incentivo, muestras, equipo</span></div>
+        <div class="frame-body ui">
+
+          <!-- hero -->
+          <div class="hero">
+            <div class="inner">
+              <div class="eyebrow">§ Verus Sign — True Signature</div>
+              <h1>Your password is<br><em>your signature.</em></h1>
+              <p class="sub">Sign intelligent contracts with a single 22-character key. No email. No account. No one — not even us — knows who you are.</p>
+              <div class="sig-field">
+                <div class="lab">Sign in to the closed beta</div>
+                <div class="sig-line"><span class="x">×</span><input type="text" placeholder="Enter your 22-character key"></div>
+                <div class="sig-meta"><span>0 / 22</span><span>never leaves your browser</span></div>
+              </div>
+              <div class="cta-row">
+                <button class="btn">Enter with your key</button>
+                <a class="link" href="#">Don't have an invite? Request one →</a>
+              </div>
+              <p class="fine">Your key is generated and held only by you. 22 characters of mixed entropy resist brute-force search at any scale we can model — including quantum-assisted attacks.* <u>Audit the open-source code.</u></p>
+            </div>
+          </div>
+
+          <svg class="guilloche-band" viewBox="0 0 600 44" fill="none" stroke="#1E5C48" stroke-width="0.7" preserveAspectRatio="none" style="display:block">
+            <path d="M0,22 Q25,4 50,22 T100,22 T150,22 T200,22 T250,22 T300,22 T350,22 T400,22 T450,22 T500,22 T550,22 T600,22"/>
+            <path d="M0,22 Q25,40 50,22 T100,22 T150,22 T200,22 T250,22 T300,22 T350,22 T400,22 T450,22 T500,22 T550,22 T600,22"/>
+            <path d="M-25,22 Q0,8 25,22 T75,22 T125,22 T175,22 T225,22 T275,22 T325,22 T375,22 T425,22 T475,22 T525,22 T575,22 T625,22" opacity=".55"/>
+            <path d="M-25,22 Q0,36 25,22 T75,22 T125,22 T175,22 T225,22 T275,22 T325,22 T375,22 T425,22 T475,22 T525,22 T575,22 T625,22" opacity=".55"/>
+          </svg>
+
+          <!-- educación -->
+          <div class="edu">
+            <div class="clause-head"><span class="sec">§1</span><h2>What is an intelligent contract?</h2></div>
+            <div class="panels">
+              <div class="panel">
+                <div class="pn">i.</div>
+                <h3>A contract that executes itself</h3>
+                <p>Its conditions, obligations and rules are read from plain English — and enforced automatically, under the rules you wrote. Bring intelligence to your real-world contracts.</p>
+              </div>
+              <div class="panel">
+                <div class="pn">ii.</div>
+                <h3>Read by math, not by AI companies</h3>
+                <p>We analyze your contract with natural-language processing running entirely in your browser.</p>
+                <div class="privacy">Nothing is ever sent to any AI provider — not Anthropic, not anyone. Your contract never leaves your machine.</div>
+              </div>
+              <div class="panel">
+                <div class="pn">iii.</div>
+                <h3>Capabilities that never existed</h3>
+                <p>Executable clauses: money that moves when conditions are met, penalties that apply themselves, escrow without a bank. Your contract gains hands.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- escrow showcase -->
+          <div class="escrow">
+            <div class="clause-head"><span class="sec">§2</span><h2>One clause, shown live: the escrow deposit</h2></div>
+            <div class="wrap">
+              <div>
+                <svg viewBox="0 0 460 260" fill="none">
+                  <!-- arbitration -->
+                  <rect x="170" y="14" width="120" height="52" stroke="#16221D" stroke-width="1.2" fill="#F2F1EC"/>
+                  <text x="230" y="36" text-anchor="middle" font-family="Libre Caslon Text" font-size="12" fill="#16221D">Arbitration</text>
+                  <text x="230" y="52" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#1E5C48">DECIDES ON DISPUTE</text>
+                  <!-- buyer -->
+                  <rect x="14" y="150" width="110" height="52" stroke="#16221D" stroke-width="1.2" fill="#F2F1EC"/>
+                  <text x="69" y="172" text-anchor="middle" font-family="Libre Caslon Text" font-size="12" fill="#16221D">Buyer</text>
+                  <text x="69" y="188" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#16221D" opacity=".55">SIGNS ×</text>
+                  <!-- seller -->
+                  <rect x="336" y="150" width="110" height="52" stroke="#16221D" stroke-width="1.2" fill="#F2F1EC"/>
+                  <text x="391" y="172" text-anchor="middle" font-family="Libre Caslon Text" font-size="12" fill="#16221D">Seller</text>
+                  <text x="391" y="188" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#16221D" opacity=".55">SIGNS ×</text>
+                  <!-- escrow center: hatched vault -->
+                  <rect x="175" y="130" width="110" height="86" stroke="#1E5C48" stroke-width="1.5" fill="#F2F1EC"/>
+                  <rect x="175" y="130" width="110" height="86" fill="url(#hatch)" opacity=".35"/>
+                  <text x="230" y="164" text-anchor="middle" font-family="Libre Caslon Text" font-size="12" fill="#1E5C48">Joint escrow</text>
+                  <text x="230" y="180" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#1E5C48">USD · T-BILL BACKED</text>
+                  <text x="230" y="196" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#16221D" opacity=".55">NO BANK INVOLVED</text>
+                  <defs><pattern id="hatch" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="5" stroke="#1E5C48" stroke-width="1"/></pattern></defs>
+                  <!-- arrows -->
+                  <path d="M124,176 L171,176" stroke="#16221D" stroke-width="1.1" marker-end="url(#arr)"/>
+                  <path d="M289,176 L332,176" stroke="#1E5C48" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arrg)"/>
+                  <path d="M230,70 L230,126" stroke="#16221D" stroke-width="1.1" stroke-dasharray="2 3" marker-end="url(#arr)"/>
+                  <defs>
+                    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#16221D"/></marker>
+                    <marker id="arrg" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#1E5C48"/></marker>
+                  </defs>
+                  <text x="147" y="166" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#16221D" opacity=".6">DEPOSITS</text>
+                  <text x="310" y="166" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#1E5C48">RELEASES</text>
+                  <text x="243" y="100" font-family="IBM Plex Mono" font-size="8.5" fill="#16221D" opacity=".6">ON DISPUTE ONLY</text>
+                  <text x="230" y="246" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#16221D" opacity=".5">UP TO 8 PARTIES PER ACCOUNT</text>
+                </svg>
+              </div>
+              <div>
+                <div class="clause-box">
+                  <div class="ct">Executable clause — as written</div>
+                  <p>"Create a joint account among Buyer, Seller and the Arbitration Chamber. Deposit the purchase amount. On dispute, the Chamber decides its destination; otherwise, funds release directly to Seller."</p>
+                </div>
+                <div class="claims">
+                  <div><b>No banks are involved.</b> Funds move with cryptographic signatures — like yours.</div>
+                  <div>Real dollars, backed under the <b>GENIUS Act</b>: your money sits in U.S. Treasury bills while the parties decide its destination.</div>
+                  <div>The arbitration path is <b>pre-linked</b>: you know the forum and who decides, before anyone signs.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- capabilities -->
+          <div class="caps">
+            <div class="clause-head"><span class="sec">§3</span><h2>What you can write into a contract</h2></div>
+            <div class="grid">
+              <div class="cell"><b>Joint accounts &amp; escrow</b>Multi-party funds with rules for release, up to 8 signers.</div>
+              <div class="cell"><b>Digital organizations</b>Companies with voting, assemblies and bylaws — fully executable.</div>
+              <div class="cell"><b>Conditional payments</b>Direct money on fulfilled clauses; penalties and fines that apply themselves.</div>
+              <div class="cell"><b>Loans against contracts</b>Borrow against a pending contract's guaranteed flows.</div>
+              <div class="cell"><b>Registry &amp; notary functions</b>What required a commercial registry, integrated in the contract itself.</div>
+              <div class="cell"><b>Open to anyone</b>Anyone with a key can contract. No documents required to begin.</div>
+            </div>
+          </div>
+
+          <!-- taglines -->
+          <div class="taglines ui">
+            <div class="eyebrow">§4 — Why these contracts hold</div>
+            <div class="line">Our contracts are secure because they're <em>intelligent</em> — intelligence built from cryptography.</div>
+            <div class="line">Our contracts are secure because they're <em>backed</em> — Treasury-bill dollars under the GENIUS Act.</div>
+            <div class="line">Our contracts are secure because the cryptography <em>resists quantum-scale attacks</em>.</div>
+            <div class="line">Our contracts are secure because <em>we don't know who you are</em> — you sign only with your signature.</div>
+            <p class="justice">Private arbitration in America is powerful — and expensive, complex, out of reach. Every Verus contract ships with its arbitration path pre-linked: forum known, decider known, everything anticipated. We're democratizing access to justice by making contracts predictable.</p>
+          </div>
+
+          <!-- lawyer incentive -->
+          <div class="incentive">
+            <div class="clause-head"><span class="sec">§5</span><h2>For the lawyer who writes it</h2></div>
+            <div class="wrap">
+              <div>
+                <h2 style="font-size:28px">Write it once.<br>Earn every time it's used.</h2>
+                <p>Embed your commission inside the contract's own guarantees — you get paid the way you defined, automatically, with certainty. And if your contract is adopted by others, in deals you never touched, your commission travels with it. The best-drafted contracts win.</p>
+                <p style="margin-top:10px;font-size:12px">Standardized, customizable contracts are discoverable inside the platform.</p>
+              </div>
+              <div class="ledger">
+                <div class="lrow lhead"><span>Contract: Crypto P&amp;S Intermediation v3</span><span>drafted by you</span></div>
+                <div class="lrow"><span>Used · Feb 2026 · 2 parties</span><span>+ $140.00</span></div>
+                <div class="lrow"><span>Used · Mar 2026 · 4 parties</span><span>+ $290.00</span></div>
+                <div class="lrow"><span>Used · Mar 2026 · 2 parties</span><span>+ $140.00</span></div>
+                <div class="lrow"><span>Lifetime commission</span><span>$4,310.00 and counting</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- samples -->
+          <div class="samples">
+            <div class="clause-head"><span class="sec">§6</span><h2>Ready to use today</h2></div>
+            <div class="sample-card">
+              <div class="st">Intermediation of crypto purchase &amp; sale</div>
+              <p>Escrow, arbitration pre-linked, intermediary fee guaranteed. Click, fill the parties, sign. The client never needs to understand the rails — the money just arrives.</p>
+              <button class="btn ghost">Open this contract</button>
+            </div>
+          </div>
+
+          <!-- team -->
+          <div class="team ui">
+            <div>
+              <h2>Built by lawyers and engineers, together.</h2>
+              <p>Every clause reviewed by counsel. Every primitive audited in the open. <u>Read the source code.</u></p>
+            </div>
+            <button class="btn">Request an invite</button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- M2 INVITE CODE -->
+      <div class="two-col">
+        <div class="frame">
+          <div class="frame-tag"><span class="id">M2</span><span class="t">Entrada a beta cerrada — código de invitación</span></div>
+          <div class="frame-body ui">
+            <div class="center-card">
+              <div class="cert">
+                <div class="cert-inner">
+                  <div class="eyebrow">Closed beta · By invitation</div>
+                  <h1>Present your invitation</h1>
+                  <p class="sub">Your invite code and your 22-character key are all it takes to create your identity and start signing.</p>
+                  <div class="field">
+                    <label>Invite code</label>
+                    <input type="text" placeholder="VS-XXXX-XXXX" style="text-align:center;letter-spacing:.18em">
+                  </div>
+                  <button class="btn" style="width:100%">Verify invitation</button>
+                  <p class="fine" style="margin-top:22px">Don't have a code? <a class="link" href="#">Request an invite</a> — we review every request personally.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- M3 BRANCH -->
+        <div class="frame">
+          <div class="frame-tag"><span class="id">M3</span><span class="t">Request an invite — paso 1: ¿quién eres? (rama)</span></div>
+          <div class="frame-body ui">
+            <div class="center-card">
+              <div class="eyebrow" style="text-align:center">Request an invite · Step 1 of 2</div>
+              <h1 style="font-size:28px;text-align:center;margin:12px 0 8px">Tell us who you are</h1>
+              <p class="sub" style="text-align:center;font-size:13.5px;color:var(--ink-60);margin-bottom:28px">Don't have an invite? No problem — we can give you one.</p>
+              <div class="choice-grid">
+                <div class="choice sel">
+                  <span class="glyph">§</span>
+                  <div><b>I'm an intermediary</b><p>I close deals between parties and I want contracts that guarantee my intermediation fee.</p></div>
+                </div>
+                <div class="choice">
+                  <span class="glyph">×</span>
+                  <div><b>I'm a lawyer</b><p>I draft contracts and want to make them executable — and earn when they're used.</p></div>
+                </div>
+              </div>
+              <button class="btn" style="width:100%;margin-top:24px">Continue</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- M4 + M5 -->
+      <div class="two-col">
+        <div class="frame">
+          <div class="frame-tag"><span class="id">M4</span><span class="t">Rama intermediario — paso 2: área (multi-select de chips)</span></div>
+          <div class="frame-body ui">
+            <div class="center-card">
+              <div class="eyebrow" style="text-align:center">Request an invite · Step 2 of 2</div>
+              <h1 style="font-size:26px;text-align:center;margin:12px 0 24px">In which area?</h1>
+              <div class="chip-grid">
+                <div class="chip sel">Real estate</div>
+                <div class="chip">Car dealing</div>
+                <div class="chip">Business brokerage</div>
+                <div class="chip sel">Remittance / money transfer</div>
+                <div class="chip">Insurance</div>
+                <div class="chip">Freight &amp; logistics</div>
+                <div class="chip">Loans &amp; mortgages</div>
+                <div class="chip">Escrow &amp; settlement</div>
+                <div class="chip">Art, yachts &amp; aircraft</div>
+                <div class="chip">Recruiting / staffing</div>
+                <div class="chip">Import–export</div>
+                <div class="chip">OTC / crypto desk</div>
+                <div class="chip wide">Other…</div>
+              </div>
+              <div class="field" style="margin-top:20px">
+                <label>Email — where we send your invite</label>
+                <input type="email" placeholder="you@firm.com">
+              </div>
+              <button class="btn" style="width:100%">Send my request</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame">
+          <div class="frame-tag"><span class="id">M5</span><span class="t">Rama abogado — vetting ligero + estado de error (WAX)</span></div>
+          <div class="frame-body ui">
+            <div class="center-card">
+              <div class="eyebrow" style="text-align:center">Request an invite · Step 2 of 2</div>
+              <h1 style="font-size:26px;text-align:center;margin:12px 0 24px">Your credentials</h1>
+              <div class="field">
+                <label>Bar admission — bar, state, year</label>
+                <input type="text" placeholder="e.g. New York State Bar, 2014">
+              </div>
+              <div class="field">
+                <label>LinkedIn profile</label>
+                <input type="text" value="linkedin/jsmith">
+                <div class="err">Enter the full URL — e.g. linkedin.com/in/jsmith</div>
+              </div>
+              <div class="field">
+                <label>Email</label>
+                <input type="email" placeholder="you@firm.com">
+              </div>
+              <div class="field">
+                <label>Tell us a bit about you</label>
+                <textarea rows="4" placeholder="I've been a licensed attorney in [state] since [year]. I practice in [areas]. I heard about Verus Sign through [source]."></textarea>
+              </div>
+              <button class="btn" style="width:100%">Send my request</button>
+              <p class="fine" style="margin-top:16px;text-align:center">Requests are reviewed personally. We only use your email to send the invite.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="annot" style="max-width:100%"><strong>Nota sobre el claim cuántico:</strong> el copy usa "resist quantum-scale attacks" + asterisco a fine print, la versión defendible que calibramos en VerusKey. Si Rodrigo insiste en la forma absoluta, es un cambio de una línea.</p>
+
+</div>
+</body>
+</html>
