@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verus Sign — True Signature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── DARK (default) ──────────────────────────────────────────────── */
+:root{
+  --bg:#000;--bg-1:#0a0a0a;--bg-2:#111;
+  --border:rgba(255,255,255,.08);--border-h:rgba(255,255,255,.16);
+  --text:#ededed;--text-2:rgba(237,237,237,.58);--text-3:rgba(237,237,237,.32);
+  --accent:#00e5c8;
+  --accent-s:rgba(0,229,200,.06);--accent-m:rgba(0,229,200,.16);
+  --glow:rgba(0,229,200,.1);
+  --grid:rgba(255,255,255,.022);
+  --nav-bg:rgba(0,0,0,.75);
+  --team-bg:#0a0a0a;--foot-bg:#000;
+  --card-shadow:none;
+  --logo-border:rgba(0,229,200,.45);
+  --note-bg:rgba(255,255,255,.03);--note-border:rgba(255,255,255,.08);
+  --wm:rgba(255,255,255,.022);
+  --green:#4ade80;--err:#ff5050;--err-b:rgba(255,80,80,.4);
+  /* svg icon tokens */
+  --ia:rgba(0,229,200,.8);--ib:rgba(0,229,200,.6);--ic:rgba(0,229,200,.55);
+  --id:rgba(0,229,200,.4);--ie:rgba(0,229,200,.35);
+  --if:rgba(0,229,200,.04);--ig:rgba(0,229,200,.06);
+  --rs:rgba(0,229,200,.3);--rt:rgba(0,229,200,.8);
+  --inter:'Geist',sans-serif;--mono:'IBM Plex Mono',monospace;
+}
+/* ── LIGHT ───────────────────────────────────────────────────────── */
+[data-theme="light"]{
+  --bg:#fff;--bg-1:#fafafa;--bg-2:#f4f4f4;
+  --border:rgba(0,0,0,.08);--border-h:rgba(0,0,0,.16);
+  --text:#111;--text-2:rgba(17,17,17,.56);--text-3:rgba(17,17,17,.34);
+  --accent:#0a6b5e;
+  --accent-s:rgba(10,107,94,.07);--accent-m:rgba(10,107,94,.18);
+  --glow:rgba(10,107,94,.06);
+  --grid:rgba(0,0,0,.04);
+  --nav-bg:rgba(255,255,255,.82);
+  --team-bg:#f0f0f0;--foot-bg:#fafafa;
+  --card-shadow:0 1px 3px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.04);
+  --logo-border:rgba(10,107,94,.28);
+  --note-bg:rgba(10,107,94,.07);--note-border:rgba(10,107,94,.18);
+  --wm:rgba(0,0,0,.025);
+  --green:#157a55;--err:#c02828;--err-b:rgba(200,40,40,.4);
+  --ia:rgba(10,107,94,.8);--ib:rgba(10,107,94,.6);--ic:rgba(10,107,94,.55);
+  --id:rgba(10,107,94,.4);--ie:rgba(10,107,94,.35);
+  --if:rgba(10,107,94,.05);--ig:rgba(10,107,94,.08);
+  --rs:rgba(10,107,94,.25);--rt:rgba(10,107,94,.7);
+}
+/* ── BASE ────────────────────────────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--inter);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:64px 64px;pointer-events:none;z-index:0;
+}
+/* ── THEME TOGGLE ────────────────────────────────────────────────── */
+.theme-toggle{
+  background:none;border:1px solid var(--border);border-radius:6px;
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--text-2);flex-shrink:0;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.theme-toggle:hover{border-color:var(--border-h);color:var(--text);background:rgba(128,128,128,.06)}
+.icon-moon{display:block}
+.icon-sun{display:none}
+[data-theme="light"] .icon-moon{display:none}
+[data-theme="light"] .icon-sun{display:block}
+/* ── NAV ─────────────────────────────────────────────────────────── */
+.nav,.view-nav{
+  position:sticky;top:0;z-index:100;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;border-bottom:1px solid var(--border);
+  background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:600;font-size:15px;letter-spacing:-.01em}
+.logo-mark{width:26px;height:26px;border:1.5px solid var(--logo-border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;color:var(--accent);flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:10px}
+/* ── BUTTONS ─────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;background:var(--text);color:var(--bg);font-family:var(--inter);font-weight:500;font-size:13.5px;padding:9px 18px;border-radius:6px;border:none;cursor:pointer;text-decoration:none;transition:opacity .12s;white-space:nowrap}
+.btn:hover{opacity:.82}.btn:disabled{opacity:.28;cursor:not-allowed}
+.btn-ghost{display:inline-flex;align-items:center;background:transparent;color:var(--text);font-family:var(--inter);font-weight:500;font-size:13.5px;padding:9px 18px;border-radius:6px;border:1px solid var(--border);cursor:pointer;text-decoration:none;transition:border-color .12s,background .12s;white-space:nowrap}
+.btn-ghost:hover{border-color:var(--border-h);background:rgba(128,128,128,.06)}.btn-ghost:disabled{opacity:.28;cursor:not-allowed}
+.btn-accent{display:inline-flex;align-items:center;background:var(--accent);color:var(--bg);font-family:var(--inter);font-weight:600;font-size:13.5px;padding:11px 24px;border-radius:6px;border:none;cursor:pointer;text-decoration:none;transition:opacity .12s}
+.btn-accent:hover{opacity:.88}
+.toggle-btn{background:none;border:1px solid var(--border);border-radius:4px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--text-3);padding:3px 8px;cursor:pointer;transition:border-color .12s,color .12s}
+.toggle-btn:hover{border-color:var(--border-h);color:var(--text-2)}
+/* ── EYEBROW ─────────────────────────────────────────────────────── */
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
+/* ── HERO ────────────────────────────────────────────────────────── */
+#hero{position:relative;min-height:calc(100vh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 32px;text-align:center;overflow:hidden;z-index:1}
+.hero-glow{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);width:900px;height:500px;background:radial-gradient(ellipse at center,var(--glow) 0%,transparent 68%);pointer-events:none}
+#hero h1{font-family:var(--inter);font-size:clamp(48px,6.5vw,84px);font-weight:400;letter-spacing:-.04em;line-height:1.04;margin-bottom:20px;max-width:820px;position:relative;z-index:1}
+.grad-text{background:linear-gradient(100deg,var(--text) 20%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:17px;color:var(--text-2);line-height:1.72;max-width:520px;margin:0 auto 40px;position:relative;z-index:1}
+.sigline{background:var(--bg-1);border:1px solid var(--border-h);border-radius:12px;padding:24px 28px;max-width:500px;width:100%;margin:0 auto 24px;text-align:left;position:relative;z-index:1;box-shadow:0 0 0 1px var(--accent-m),0 16px 48px var(--glow);transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.sigline:hover{background:var(--bg-2);border-color:var(--accent-m);box-shadow:0 0 0 1px var(--accent-m),0 20px 56px var(--glow)}
+.sigline:hover label{color:var(--text)}
+.sigline:focus-within{background:var(--bg-2);border-color:var(--accent-m);box-shadow:0 0 0 1px var(--accent-m),0 0 0 4px var(--accent-s),0 20px 56px var(--glow)}
+.sigline label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);display:block;margin-bottom:14px}
+.sigline .line{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border-h);padding-bottom:14px;margin-bottom:12px}
+.sigline .x{font-family:var(--mono);font-size:20px;color:var(--accent)}
+.sigline input{flex:1;border:none;background:transparent;outline:none;font-family:var(--mono);font-size:16px;color:var(--text);letter-spacing:.04em}
+.sigline input::placeholder{color:var(--text-3);transition:color .2s ease}
+.sigline:hover input::placeholder{color:var(--text-2)}
+.sigline .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--text-3);transition:color .2s ease}
+.sigline:hover .meta{color:var(--text-2)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:20px;position:relative;z-index:1}
+.hero-ctas a{color:var(--text-2);font-size:14px;text-decoration:none;transition:color .12s}
+.hero-ctas a:hover{color:var(--text)}
+.hero-fine{font-family:var(--mono);font-size:10.5px;color:var(--text-3);line-height:1.72;max-width:460px;position:relative;z-index:1}
+.divider{border:none;border-top:1px solid var(--border)}
+/* ── SECTIONS ────────────────────────────────────────────────────── */
+section{padding:80px 32px;position:relative;z-index:1}
+.section-inner{max-width:1080px;margin:0 auto}
+.sec-label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:8px;display:block}
+.sec-title{font-size:clamp(28px,3.5vw,44px);font-weight:400;letter-spacing:-.035em;line-height:1.1;margin-bottom:48px}
+/* ── CARDS ───────────────────────────────────────────────────────── */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.card{background:var(--bg-1);padding:28px;transition:background .18s}
+.card:hover{background:var(--bg-2)}
+.card-num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--text-3);margin-bottom:20px;display:block}
+.card-icon{margin-bottom:16px;opacity:.85}
+.card h3{font-size:16px;font-weight:400;letter-spacing:-.01em;margin-bottom:8px}
+.card p{font-size:13.5px;color:var(--text-2);line-height:1.65}
+.card-note{background:var(--note-bg);border:1px solid var(--note-border);border-radius:6px;padding:10px 14px;margin-top:14px;font-size:12.5px;color:var(--text-2);line-height:1.6}
+/* ── §2 INTRO ────────────────────────────────────────────────────── */
+.s2-intro{background:var(--bg-1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 32px;position:relative;overflow:hidden;z-index:1}
+.s2-intro::before{content:'';position:absolute;top:0;right:0;width:600px;height:100%;background:radial-gradient(ellipse at right center,var(--glow),transparent 70%);pointer-events:none}
+.s2-intro h2{font-size:clamp(36px,4.5vw,60px);font-weight:400;letter-spacing:-.04em;line-height:1.04;margin-bottom:28px}
+.s2-intro h2 em{font-style:normal;color:var(--accent)}
+.s2-intro hr{border:none;border-top:1px solid var(--border);margin:36px 0}
+.clause-label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:16px;display:block}
+.s2-intro h3{font-size:20px;font-weight:400;letter-spacing:-.01em;margin-bottom:20px}
+.clause-box{background:var(--accent-s);border:1px solid var(--accent-m);border-radius:8px;padding:20px 24px;font-family:var(--mono);font-size:13px;color:var(--text-2);line-height:1.75;margin-bottom:32px}
+.s2-claims{list-style:none;margin-bottom:24px}
+.s2-claims li{font-size:14.5px;color:var(--text-2);line-height:1.65;padding:12px 0 12px 20px;border-bottom:1px solid var(--border);position:relative}
+.s2-claims li::before{content:'—';position:absolute;left:0;color:var(--accent);font-family:var(--mono)}
+.s2-claims li:last-child{border-bottom:none}
+.s2-caption{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);display:block;margin-top:20px}
+.scroll-hint{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:48px;opacity:.45}
+.scroll-hint-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--text-3)}
+.scroll-track{width:1px;height:40px;background:var(--border);border-radius:2px;position:relative;overflow:hidden}
+.scroll-track::after{content:'';position:absolute;top:0;left:0;width:100%;height:40%;background:var(--accent);border-radius:2px;animation:scrollDown 1.6s ease-in-out infinite}
+@keyframes scrollDown{0%{transform:translateY(-100%)}100%{transform:translateY(350%)}}
+/* ── §2 HOW IT WORKS ────────────────────────────────────────────── */
+#s2{background:var(--bg)}
+/* sticky parallax outer */
+.hiw-outer{height:200vh}
+.hiw-panel{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1.65fr 1fr;align-items:center;overflow:hidden;border-top:1px solid var(--border)}
+.hiw-panel.rev{grid-template-columns:1fr 1.65fr}
+.hiw-panel.rev .hiw-vis{order:2}
+.hiw-panel.rev .hiw-txt{order:1}
+.hiw-vis{display:flex;align-items:center;justify-content:center;padding:0 56px}
+/* mock card */
+.mock-card{background:var(--bg);border:1px solid var(--border-h);border-radius:12px;width:100%;max-width:420px;overflow:hidden;position:relative;z-index:1;box-shadow:0 12px 48px rgba(0,0,0,.22),0 2px 10px rgba(0,0,0,.12)}
+.mock-chrome{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--border);background:var(--bg-1)}
+.mock-dot{width:8px;height:8px;border-radius:50%;background:var(--border-h);flex-shrink:0}
+.mock-addr-bar{font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:var(--text-3);margin-left:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mock-body{padding:18px}
+.mock-eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px;display:block}
+.mock-field{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.mock-field:last-of-type{border-bottom:none}
+.mock-flabel{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.mock-fval{font-family:var(--mono);font-size:11px;color:var(--text-2)}
+.mock-fval.accent{color:var(--accent)}
+.mock-fval.large{font-size:15px;color:var(--text);letter-spacing:-.02em}
+.mock-badge{display:inline-flex;align-items:center;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;border-radius:20px;padding:4px 10px;border:1px solid}
+.mock-badge.locked{color:var(--text-2);border-color:var(--border-h);background:var(--bg-1)}
+.mock-badge.settled{color:var(--accent);border-color:var(--accent-m);background:var(--accent-s)}
+.mock-party{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}
+.mock-party:last-of-type{border-bottom:none}
+.mock-prole{font-size:12px;color:var(--text-2)}
+.mock-pstatus{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em}
+.mock-pstatus.ok{color:var(--accent)}
+.mock-pstatus.dim{color:var(--text-3)}
+.mock-prog{margin-top:14px;background:var(--bg-1);border:1px solid var(--border);border-radius:4px;height:4px;overflow:hidden}
+.mock-prog-fill{height:100%;background:var(--accent);width:62%;border-radius:4px;animation:mockprog 2.4s ease-in-out infinite alternate}
+@keyframes mockprog{from{width:52%}to{width:74%}}
+.mock-prog-label{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-top:8px;display:block}
+/* hiw text panel */
+.hiw-txt{padding:72px 52px;display:flex;flex-direction:column;justify-content:center}
+.hiw-diagram{max-width:260px;width:90%;z-index:1;position:relative}
+.hiw-step-num{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block}
+.hiw-txt h2{font-family:var(--inter);font-size:clamp(26px,2.4vw,36px);font-weight:400;letter-spacing:-.035em;line-height:1.1;margin-bottom:16px}
+.hiw-txt>p{font-size:14px;color:var(--text-2);line-height:1.75;margin-bottom:32px}
+.hiw-feats{border-top:1px solid var(--border);padding-top:24px}
+.hiw-feats-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px;display:block}
+.hiw-feats ul{list-style:none}
+.hiw-feats li{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-2);padding:8px 0;border-bottom:1px solid var(--border)}
+.hiw-feats li:last-child{border-bottom:none}
+/* ── §2 PARALLAX + TEXT ANIMATIONS ─────────────────────────────── */
+.hiw-txt{will-change:transform}
+.mock-card{will-change:transform}
+/* entrance: panel fades in as outer enters viewport */
+.hiw-panel{opacity:0;transition:opacity .5s ease}
+.hiw-panel.in{opacity:1}
+.hiw-step-num{opacity:0;transform:translateX(-14px);transition:opacity .5s ease,transform .5s ease;transition-delay:.08s}
+.hiw-panel.in .hiw-step-num{opacity:1;transform:none}
+/* word mask */
+.hw{display:inline-block;overflow:hidden;vertical-align:bottom;line-height:1.2}
+.hwi{display:inline-block;transform:translateY(110%);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.hiw-panel.in .hwi{transform:translateY(0)}
+/* paragraph */
+.hiw-txt>p{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease;transition-delay:.38s}
+.hiw-panel.in .hiw-txt>p{opacity:1;transform:none}
+/* feats */
+.hiw-feats-label{opacity:0;transition:opacity .4s ease .52s}
+.hiw-panel.in .hiw-feats-label{opacity:1}
+.hiw-feats li{opacity:0;transform:translateX(-10px);transition:opacity .4s ease,transform .4s ease}
+.hiw-panel.in .hiw-feats li:nth-child(1){opacity:1;transform:none;transition-delay:.58s}
+.hiw-panel.in .hiw-feats li:nth-child(2){opacity:1;transform:none;transition-delay:.68s}
+.hiw-panel.in .hiw-feats li:nth-child(3){opacity:1;transform:none;transition-delay:.78s}
+.hiw-panel.in .hiw-feats li:nth-child(4){opacity:1;transform:none;transition-delay:.88s}
+/* ── §3 ──────────────────────────────────────────────────────────── */
+#s3{background:var(--bg-1);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+/* ── §4 ──────────────────────────────────────────────────────────── */
+.s4-wrap{padding:80px 32px;z-index:1;position:relative}
+.s4-band{max-width:1080px;margin:0 auto;border-radius:14px;background:var(--bg-1);border:1px solid var(--border);padding:64px 56px;position:relative;overflow:hidden;box-shadow:var(--card-shadow)}
+.s4-band::before{content:'';position:absolute;top:-80px;right:-80px;width:480px;height:480px;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none}
+.s4-wm{position:absolute;right:32px;bottom:-16px;font-size:200px;font-weight:400;line-height:1;color:var(--wm);pointer-events:none;font-family:var(--inter);letter-spacing:-.04em}
+.s4-band .sec-label{color:var(--accent)}
+.s4-band h2{font-size:clamp(22px,2.8vw,36px);font-weight:400;letter-spacing:-.03em;margin-bottom:32px}
+.taglines-list{list-style:none;margin-bottom:32px;max-width:640px}
+.taglines-list li{font-size:15px;color:var(--text-2);line-height:1.65;padding:12px 0 12px 20px;border-bottom:1px solid var(--border);position:relative}
+.taglines-list li::before{content:'—';position:absolute;left:0;color:var(--accent);font-family:var(--mono)}
+.taglines-list li:last-child{border-bottom:none}
+.taglines-list em{font-style:normal;color:var(--text);font-weight:500}
+.justice-para{font-size:14.5px;color:var(--text-2);line-height:1.75;max-width:600px}
+/* ── §5 ──────────────────────────────────────────────────────────── */
+#s5{background:var(--bg)}
+.feat-cols{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.feat-cols h2{font-size:clamp(22px,2.8vw,32px);font-weight:400;letter-spacing:-.03em;line-height:1.2;margin-bottom:16px}
+.feat-cols p{font-size:14.5px;color:var(--text-2);line-height:1.75;margin-bottom:14px}
+.feat-cols small{font-family:var(--mono);font-size:11px;color:var(--text-3)}
+.ledger-wrap{background:var(--bg-1);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--card-shadow)}
+.ledger-wrap table{width:100%;border-collapse:collapse}
+.ledger-wrap thead tr{background:rgba(128,128,128,.06)}
+.ledger-wrap thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:14px 18px;text-align:left;font-weight:400;color:var(--text-3)}
+.ledger-wrap thead th:last-child{text-align:right}
+.ledger-wrap tbody tr{border-top:1px solid var(--border)}
+.ledger-wrap tbody td{font-family:var(--mono);font-size:12.5px;padding:14px 18px;color:var(--text-2)}
+.ledger-wrap tbody td:last-child{text-align:right;color:var(--green);font-weight:500}
+.ledger-wrap tbody tr.total-row td{color:var(--text);background:rgba(128,128,128,.04);font-weight:500}
+.ledger-wrap tbody tr.total-row td:last-child{color:var(--accent)}
+.ledger-fine{font-family:var(--mono);font-size:10px;color:var(--text-3);padding:10px 18px 14px;border-top:1px solid var(--border)}
+/* ── §6 ──────────────────────────────────────────────────────────── */
+#s6{background:var(--bg-1);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+#s6 .section-inner{text-align:center}
+#s6 .sec-title{margin-bottom:32px}
+.s6-card{background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:36px 40px;max-width:560px;margin:0 auto;text-align:left;box-shadow:var(--card-shadow)}
+.s6-card h3{font-size:20px;font-weight:400;letter-spacing:-.01em;margin-bottom:10px}
+.s6-card p{font-size:14.5px;color:var(--text-2);line-height:1.7;margin-bottom:24px}
+[role="tooltip"]{font-family:var(--mono);font-size:11px;color:var(--text-3);margin-left:10px}
+/* ── TEAM / FOOT ─────────────────────────────────────────────────── */
+.team-close{background:var(--team-bg);border-top:1px solid var(--border);padding:80px 32px;text-align:center;position:relative;overflow:hidden;z-index:1}
+.team-close::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:300px;background:radial-gradient(ellipse at center,var(--glow),transparent 70%);pointer-events:none}
+.team-close h2{font-size:clamp(24px,3vw,42px);font-weight:400;letter-spacing:-.03em;margin-bottom:14px;position:relative}
+.team-close p{font-size:15px;color:var(--text-2);line-height:1.7;max-width:460px;margin:0 auto 36px;position:relative}
+.foot{background:var(--foot-bg);color:var(--text-3);padding:28px 32px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);z-index:1;position:relative}
+.foot .mark{font-family:var(--mono);font-size:20px;color:var(--accent)}
+.foot p{font-family:var(--mono);font-size:11px;letter-spacing:.04em}
+/* ── VIEWS ───────────────────────────────────────────────────────── */
+.view{display:none}.view.active{display:block}
+#view-invite,#view-request{min-height:100vh;background:var(--bg-1)}
+.invite-body{padding:64px 32px;min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center}
+.view-card{max-width:480px;width:100%;background:var(--bg-2);border:1px solid var(--border);border-radius:14px;padding:40px;box-shadow:var(--card-shadow)}
+.cert-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
+.view-card h1{font-family:var(--inter);font-size:clamp(26px,3vw,34px);font-weight:400;letter-spacing:-.03em;margin-bottom:12px}
+.view-card>p{font-size:14.5px;color:var(--text-2);line-height:1.65;margin-bottom:28px}
+.request-body{padding:80px 32px;display:flex;align-items:flex-start;justify-content:center}
+.request-inner{max-width:480px;width:100%}
+.request-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
+.request-inner h1{font-family:var(--inter);font-size:clamp(26px,3vw,34px);font-weight:400;letter-spacing:-.03em;margin-bottom:12px}
+.request-inner>p{font-size:14.5px;color:var(--text-2);line-height:1.65;margin-bottom:28px}
+.back-btn{background:none;border:none;cursor:pointer;font-family:var(--inter);font-size:13.5px;color:var(--text-3);padding:0;margin-bottom:24px;display:flex;align-items:center;gap:6px;transition:color .12s}
+.back-btn:hover{color:var(--text)}
+.request-fine{font-family:var(--mono);font-size:11px;color:var(--text-3);margin-top:16px;line-height:1.7}
+.request-fine a{color:var(--accent);text-decoration:none}
+/* ── FORMS ───────────────────────────────────────────────────────── */
+.field{margin-bottom:18px}
+.field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:8px}
+.field input,.field textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:12px 14px;font-family:var(--inter);font-size:14.5px;outline:none;color:var(--text);transition:border-color .12s,box-shadow .12s}
+.field input::placeholder,.field textarea::placeholder{color:var(--text-3)}
+.field textarea{resize:vertical;min-height:100px}
+.field input:focus,.field textarea:focus{border-color:var(--accent-m);box-shadow:0 0 0 3px var(--accent-s)}
+.field input.err{border-color:var(--err-b)}
+.field .emsg{display:none;gap:6px;font-size:12.5px;color:var(--err);margin-top:8px;align-items:flex-start;font-family:var(--mono)}
+.field .emsg.visible{display:flex}
+.field .emsg::before{content:'✕';flex-shrink:0}
+.field .key-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--text-3);margin-top:8px}
+.field .key-line{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;transition:border-color .12s,box-shadow .12s}
+.field .key-line:focus-within{border-color:var(--accent-m);box-shadow:0 0 0 3px var(--accent-s)}
+.field .key-line input{border:none;padding:0;border-radius:0;background:transparent;box-shadow:none!important}
+.field .key-line input:focus{box-shadow:none!important}
+/* ── CHIPS ───────────────────────────────────────────────────────── */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:1px solid var(--border);border-radius:20px;padding:8px 16px;font-size:13px;cursor:pointer;background:transparent;color:var(--text-2);transition:border-color .12s,background .12s,color .12s;font-family:var(--inter)}
+.chip:hover{border-color:var(--border-h);color:var(--text)}
+.chip.sel{background:var(--accent-s);border-color:var(--accent-m);color:var(--accent)}
+.chip-full{flex-basis:100%}
+#other-field-wrap{display:none}
+#other-field-wrap.visible{display:block}
+/* ── CHOICE GRID ─────────────────────────────────────────────────── */
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.choice-card{border:1px solid var(--border);border-radius:10px;padding:22px;cursor:pointer;background:var(--bg-1);transition:border-color .12s,background .12s}
+.choice-card:hover{border-color:var(--border-h);background:var(--bg-2)}
+.choice-card.sel{border-color:var(--accent-m);background:var(--accent-s)}
+.choice-glyph{font-family:var(--mono);font-size:26px;color:var(--accent);margin-bottom:10px}
+.choice-card h3{font-size:15px;font-weight:400;letter-spacing:-.01em;margin-bottom:6px}
+.choice-card p{font-size:13px;color:var(--text-2);line-height:1.55}
+/* ── STEP PANELS ─────────────────────────────────────────────────── */
+.step-confirm-rosette{margin:0 auto 28px;display:flex;justify-content:center}
+.step-confirm h1,.step-confirm>p{text-align:center}
+.step-confirm a{display:block;text-align:center;margin-top:24px;color:var(--text-3);font-size:13px;text-decoration:none;font-family:var(--mono);letter-spacing:.04em;transition:color .12s}
+.step-confirm a:hover{color:var(--text)}
+#key-step{display:none;margin-top:24px}
+#key-step.visible{display:block}
+.step-panel{display:none}
+.step-panel.active{display:block}
+/* ── ANIMATION ───────────────────────────────────────────────────── */
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.fade-up.in{opacity:1;transform:none}
+/* ── RESPONSIVE ──────────────────────────────────────────────────── */
+@media(max-width:880px){
+  .cards{grid-template-columns:1fr;gap:0}
+  .feat,.feat-cols{grid-template-columns:1fr}
+  .feat{gap:32px}.feat.rev .feat-media{order:0}
+  .choice-grid{grid-template-columns:1fr}
+  section{padding:56px 20px}
+  #hero{padding:60px 20px}
+  .s4-band{padding:44px 28px;border-radius:10px}
+  .s4-wrap{padding:56px 20px}
+  .s6-card{padding:28px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV TOGGLE SVG TEMPLATE (reusable via cloneNode) -->
+<template id="tpl-toggle">
+  <button class="theme-toggle" aria-label="Toggle theme">
+    <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+</template>
+
+<!-- ════════════════════════ MAIN VIEW ════════════════════════════ -->
+<div id="view-main" class="view active">
+
+<nav class="nav">
+  <a class="logo" href="#/"><div class="logo-mark">×</div><span>VERUS SIGN</span></a>
+  <div class="nav-right">
+    <div class="toggle-slot"></div>
+    <a class="btn" href="#/request">Request an invite</a>
+  </div>
+</nav>
+
+<section id="hero" aria-label="Hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <span class="eyebrow">§ VERUS SIGN — TRUE SIGNATURE</span>
+  <h1>Your password is <span class="grad-text">your signature.</span></h1>
+  <p class="hero-sub">Sign intelligent contracts with a single 22-character key. No email. No account. No one — not even us — knows who you are.</p>
+  <div class="sigline">
+    <label for="hero-key-input">SIGN IN TO THE CLOSED BETA</label>
+    <div class="line">
+      <span class="x">×</span>
+      <input id="hero-key-input" type="password" maxlength="22" placeholder="Enter your 22-character key" autocomplete="off" spellcheck="false">
+      <button class="toggle-btn" id="hero-toggle" type="button">SHOW</button>
+    </div>
+    <div class="meta"><span id="hero-counter">0 / 22</span><span>never leaves your browser</span></div>
+  </div>
+  <div class="hero-ctas">
+    <button class="btn" id="hero-enter-btn" disabled>Enter with your key</button>
+    <a href="#/request">Don't have an invite? Request one →</a>
+  </div>
+  <p class="hero-fine">Your key is generated and held only by you. 22 characters of mixed entropy resist brute-force search at any scale we can model — including quantum-assisted attacks.* Audit the open-source code.</p>
+</section>
+
+<hr class="divider">
+
+<!-- §1 -->
+<section id="s1" aria-label="What is an intelligent contract">
+  <div class="section-inner">
+    <span class="sec-label fade-up">§1</span>
+    <h2 class="sec-title fade-up">What is an intelligent contract?</h2>
+    <div class="cards">
+      <div class="card fade-up">
+        <span class="card-num">i</span>
+        <div class="card-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 44 44" fill="none">
+            <rect x="8" y="6" width="22" height="28" rx="3" stroke-width="1.2" style="stroke:var(--ic);fill:var(--if)"/>
+            <line x1="12" y1="13" x2="26" y2="13" stroke-width="1" style="stroke:var(--ie)"/>
+            <line x1="12" y1="17" x2="26" y2="17" stroke-width="1" style="stroke:var(--ie)"/>
+            <line x1="12" y1="21" x2="20" y2="21" stroke-width="1" style="stroke:var(--ie)"/>
+            <path d="M30 28 A8 8 0 1 1 22 36" stroke-width="1.3" fill="none" stroke-linecap="round" style="stroke:var(--ia)"/>
+            <polyline points="20,33 22,36 25,31" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--ia)"/>
+          </svg>
+        </div>
+        <h3>A contract that executes itself</h3>
+        <p>Its conditions, obligations and rules are read from plain English — and enforced automatically, under the rules you wrote. Bring intelligence to your real-world contracts.</p>
+      </div>
+      <div class="card fade-up">
+        <span class="card-num">ii</span>
+        <div class="card-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 44 44" fill="none">
+            <rect x="4" y="8" width="28" height="20" rx="3" stroke-width="1.2" style="stroke:var(--ic);fill:var(--if)"/>
+            <line x1="4" y1="14" x2="32" y2="14" stroke-width="1" style="stroke:var(--ie)"/>
+            <rect x="8" y="18" width="6" height="4" rx="1" stroke-width="0.8" fill="none" style="stroke:var(--id)"/>
+            <rect x="18" y="17" width="10" height="6" rx="1.5" stroke-width="1" style="stroke:var(--ib);fill:var(--ig)"/>
+            <circle cx="37" cy="18" r="3" stroke-width="1.2" fill="none" style="stroke:var(--ib)"/>
+            <line x1="35.8" y1="16.8" x2="38.2" y2="19.2" stroke-width="1.1" style="stroke:var(--ib)"/>
+            <line x1="38.2" y1="16.8" x2="35.8" y2="19.2" stroke-width="1.1" style="stroke:var(--ib)"/>
+          </svg>
+        </div>
+        <h3>Read by math, not by AI companies</h3>
+        <p>We analyze your contract with natural-language processing running entirely in your browser.</p>
+        <div class="card-note">Nothing is ever sent to any AI provider — not Anthropic, not anyone. Your contract never leaves your machine.</div>
+      </div>
+      <div class="card fade-up">
+        <span class="card-num">iii</span>
+        <div class="card-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 44 44" fill="none">
+            <rect x="6" y="4" width="20" height="26" rx="3" stroke-width="1.2" style="stroke:var(--ic);fill:var(--if)"/>
+            <line x1="10" y1="11" x2="22" y2="11" stroke-width="1" style="stroke:var(--ie)"/>
+            <line x1="10" y1="15" x2="22" y2="15" stroke-width="1" style="stroke:var(--ie)"/>
+            <line x1="10" y1="19" x2="17" y2="19" stroke-width="1" style="stroke:var(--ie)"/>
+            <circle cx="32" cy="32" r="9" stroke-width="1.2" style="stroke:var(--ic);fill:var(--if)"/>
+            <circle cx="32" cy="35" r="5" stroke-width="1" style="stroke:var(--id);fill:var(--ig)"/>
+          </svg>
+        </div>
+        <h3>Capabilities that never existed</h3>
+        <p>Executable clauses: money that moves when conditions are met, penalties that apply themselves, escrow without a bank. Your contract gains hands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- §2 INTRO -->
+<div class="s2-intro" aria-label="Escrow clause introduction">
+  <div class="section-inner">
+    <span class="eyebrow">§2 — Escrow</span>
+    <h2>How it <em>works.</em></h2>
+    <hr>
+    <span class="clause-label"><span style="color:var(--accent);margin-right:8px">§2</span>One clause, shown live: the escrow deposit</span>
+    <h3>One clause, shown live: the escrow deposit</h3>
+    <div class="clause-box">"Create a joint account among Buyer, Seller and the Arbitration Chamber. Deposit the purchase amount. On dispute, the Chamber decides its destination; otherwise, funds release directly to Seller."</div>
+    <ul class="s2-claims">
+      <li>No banks are involved. Funds move with cryptographic signatures — like yours.</li>
+      <li>Real dollars, backed under the GENIUS Act: your money sits in U.S. Treasury bills while the parties decide its destination.</li>
+      <li>The arbitration path is pre-linked: you know the forum and who decides, before anyone signs.</li>
+    </ul>
+    <span class="s2-caption">UP TO 8 PARTIES PER ACCOUNT</span>
+    <div class="scroll-hint" aria-hidden="true"><span class="scroll-hint-label">SCROLL</span><div class="scroll-track"></div></div>
+  </div>
+</div>
+
+<!-- §2 STEPS -->
+<section id="s2" aria-label="Escrow clause demonstration">
+
+  <!-- Step I -->
+  <div class="hiw-outer" data-pxpanel>
+    <div class="hiw-panel">
+      <div class="hiw-vis">
+        <div class="mock-card">
+          <div class="mock-chrome">
+            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+            <span class="mock-addr-bar">verus.sign / escrow / #VS-2041</span>
+          </div>
+          <div class="mock-body">
+            <span class="mock-eyebrow">Initiate deposit</span>
+            <div class="mock-field">
+              <span class="mock-flabel">From</span>
+              <span class="mock-fval">0x4f2a…8c1e</span>
+            </div>
+            <div class="mock-field">
+              <span class="mock-flabel">To</span>
+              <span class="mock-fval accent">Contract #VS-2041</span>
+            </div>
+            <div class="mock-field">
+              <span class="mock-flabel">Amount</span>
+              <span class="mock-fval large">$250,000.00</span>
+            </div>
+            <div class="mock-prog"><div class="mock-prog-fill"></div></div>
+            <span class="mock-prog-label">Awaiting cryptographic signature…</span>
+          </div>
+        </div>
+      </div>
+      <div class="hiw-txt">
+        <span class="hiw-step-num">Step I — The Deposit</span>
+        <h2>The buyer deposits.</h2>
+        <p>Funds enter a joint account controlled by the contract itself. No banks are involved — the money moves with cryptographic signatures, like yours, and sits in U.S. Treasury bills under the GENIUS Act while the parties perform.</p>
+        <div class="hiw-feats">
+          <span class="hiw-feats-label">Guarantees</span>
+          <ul>
+            <li>Cryptographic signatures</li>
+            <li>U.S. Treasury bills</li>
+            <li>GENIUS Act compliant</li>
+            <li>No bank intermediary</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step II -->
+  <div class="hiw-outer" data-pxpanel>
+    <div class="hiw-panel rev">
+      <div class="hiw-vis">
+        <div class="mock-card">
+          <div class="mock-chrome">
+            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+            <span class="mock-addr-bar">verus.sign / vault / #VS-2041 / custody</span>
+          </div>
+          <div class="mock-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+              <span class="mock-eyebrow" style="margin-bottom:0">Vault #VS-2041</span>
+              <span class="mock-badge locked">Locked</span>
+            </div>
+            <div class="mock-party">
+              <span class="mock-prole">Buyer</span>
+              <span class="mock-pstatus ok">Signed ✓</span>
+            </div>
+            <div class="mock-party">
+              <span class="mock-prole">Seller</span>
+              <span class="mock-pstatus ok">Signed ✓</span>
+            </div>
+            <div class="mock-party">
+              <span class="mock-prole">Arbitrator</span>
+              <span class="mock-pstatus dim">AAA · Standing by</span>
+            </div>
+            <div class="mock-field" style="margin-top:14px">
+              <span class="mock-flabel">Held in trust</span>
+              <span class="mock-fval large">$250,000.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hiw-txt">
+        <span class="hiw-step-num">Step II — The Custody</span>
+        <h2>The contract holds.</h2>
+        <p>An arbitration chamber stands pre-linked above the funds — level, silent, anticipated. Forum known, decider known, before anyone signed. It only acts if the parties dispute.</p>
+        <div class="hiw-feats">
+          <span class="hiw-feats-label">Guarantees</span>
+          <ul>
+            <li>Pre-linked arbitration</li>
+            <li>Forum pre-designated</li>
+            <li>Zero-touch custody</li>
+            <li>Immutable record</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step III -->
+  <div class="hiw-outer" data-pxpanel>
+    <div class="hiw-panel">
+      <div class="hiw-vis">
+        <div class="mock-card">
+          <div class="mock-chrome">
+            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+            <span class="mock-addr-bar">verus.sign / vault / #VS-2041 / release</span>
+          </div>
+          <div class="mock-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+              <span class="mock-eyebrow" style="margin-bottom:0">Vault #VS-2041</span>
+              <span class="mock-badge settled">Settled</span>
+            </div>
+            <div class="mock-party">
+              <span class="mock-prole">Buyer</span>
+              <span class="mock-pstatus ok">Confirmed ✓</span>
+            </div>
+            <div class="mock-party">
+              <span class="mock-prole">Seller</span>
+              <span class="mock-pstatus ok">$250,000.00 ✓</span>
+            </div>
+            <div class="mock-party">
+              <span class="mock-prole">Contract</span>
+              <span class="mock-pstatus dim">Closed · 2026-07-16</span>
+            </div>
+            <div class="mock-field" style="margin-top:14px">
+              <span class="mock-flabel">Settlement time</span>
+              <span class="mock-fval accent">0.8 seconds</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hiw-txt">
+        <span class="hiw-step-num">Step III — The Release</span>
+        <h2>The contract releases.</h2>
+        <p>No dispute? The funds flow directly to the seller — automatically, exactly as the clause was written. Predictable from the first signature to the last coin.</p>
+        <div class="hiw-feats">
+          <span class="hiw-feats-label">Guarantees</span>
+          <ul>
+            <li>Automatic execution</li>
+            <li>Zero manual steps</li>
+            <li>On-chain audit trail</li>
+            <li>Predictable outcome</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- §3 -->
+<section id="s3" aria-label="Contract capabilities">
+  <div class="section-inner">
+    <span class="sec-label fade-up">§3</span>
+    <h2 class="sec-title fade-up">What you can write into a contract</h2>
+    <div class="cards">
+      <div class="card fade-up"><h3>Joint accounts &amp; escrow</h3><p>Multi-party funds with rules for release, up to 8 signers.</p></div>
+      <div class="card fade-up"><h3>Digital organizations</h3><p>Companies with voting, assemblies and bylaws — fully executable.</p></div>
+      <div class="card fade-up"><h3>Conditional payments</h3><p>Direct money on fulfilled clauses; penalties and fines that apply themselves.</p></div>
+      <div class="card fade-up"><h3>Loans against contracts</h3><p>Borrow against a pending contract's guaranteed flows.</p></div>
+      <div class="card fade-up"><h3>Registry &amp; notary functions</h3><p>What required a commercial registry, integrated in the contract itself.</p></div>
+      <div class="card fade-up"><h3>Open to anyone</h3><p>Anyone with a key can contract. No documents required to begin.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- §4 -->
+<div class="s4-wrap">
+  <div class="s4-band fade-up">
+    <div class="s4-wm" aria-hidden="true">×</div>
+    <span class="sec-label">§4 — WHY THESE CONTRACTS HOLD</span>
+    <h2>Why these contracts hold</h2>
+    <ul class="taglines-list">
+      <li>Our contracts are secure because they're <em>intelligent</em> — intelligence built from cryptography.</li>
+      <li>Our contracts are secure because they're <em>backed</em> — Treasury-bill dollars under the GENIUS Act.</li>
+      <li>Our contracts are secure because the cryptography <em>resists quantum-scale attacks</em>.</li>
+      <li>Our contracts are secure because <em>we don't know who you are</em> — you sign only with your signature.</li>
+    </ul>
+    <p class="justice-para">Private arbitration in America is powerful — and expensive, complex, out of reach. Every Verus contract ships with its arbitration path pre-linked: forum known, decider known, everything anticipated. We're democratizing access to justice by making contracts predictable.</p>
+  </div>
+</div>
+
+<!-- §5 -->
+<section id="s5" aria-label="For the lawyer who writes it">
+  <div class="section-inner">
+    <span class="sec-label fade-up">§5</span>
+    <h2 class="sec-title fade-up">For the lawyer who writes it</h2>
+    <div class="feat-cols fade-up">
+      <div>
+        <h2>Write it once. Earn every time it's used.</h2>
+        <p>Embed a commission in the contract itself. Every time a party uses a contract you drafted, the intermediation fee is automatically guaranteed — no chasing, no invoices, no default.</p>
+        <small>Standardized, customizable contracts are discoverable inside the platform.</small>
+      </div>
+      <div>
+        <div class="ledger-wrap">
+          <table aria-label="Commission ledger example">
+            <thead><tr><th>Contract: Crypto P&amp;S Intermediation v3</th><th>drafted by you</th></tr></thead>
+            <tbody>
+              <tr><td>Used · Feb 2026 · 2 parties</td><td>+ $140.00</td></tr>
+              <tr><td>Used · Mar 2026 · 4 parties</td><td>+ $290.00</td></tr>
+              <tr><td>Used · Mar 2026 · 2 parties</td><td>+ $140.00</td></tr>
+              <tr class="total-row"><td>Lifetime commission</td><td>$4,310.00 and counting</td></tr>
+            </tbody>
+          </table>
+          <p class="ledger-fine">* Example figures</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- §6 -->
+<section id="s6" aria-label="Ready to use today">
+  <div class="section-inner">
+    <span class="sec-label fade-up" style="text-align:center;display:block">§6</span>
+    <h2 class="sec-title fade-up" style="text-align:center">Ready to use today</h2>
+    <div class="s6-card fade-up">
+      <h3>Intermediation of crypto purchase &amp; sale</h3>
+      <p>Escrow, arbitration pre-linked, intermediary fee guaranteed. Click, fill the parties, sign. The client never needs to understand the rails — the money just arrives.</p>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px">
+        <button class="btn-ghost" disabled aria-describedby="open-contract-tip">Open this contract</button>
+        <span role="tooltip" id="open-contract-tip">Available in the beta</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="team-close" aria-label="Team">
+  <h2>Built by lawyers and engineers, together.</h2>
+  <p>Every clause reviewed by counsel. Every primitive audited in the open. Read the source code.</p>
+  <a class="btn-accent" href="#/request">Request an invite</a>
+</div>
+
+<footer class="foot">
+  <span class="mark">×</span>
+  <p>© 2026 VERUS · NOT A LAW FIRM · OPEN-SOURCE AUDITABLE</p>
+</footer>
+</div><!-- /view-main -->
+
+
+<!-- ════════════════════════ VIEW: #/invite ════════════════════════ -->
+<div id="view-invite" class="view">
+  <nav class="view-nav">
+    <a class="logo" href="#/"><div class="logo-mark">×</div><span>VERUS SIGN</span></a>
+    <div class="toggle-slot"></div>
+  </nav>
+  <div class="invite-body">
+    <div class="view-card">
+      <div style="margin-bottom:28px;display:flex;justify-content:center">
+        <svg width="48" height="48" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <ellipse cx="40" cy="40" rx="12" ry="36" stroke-width="1" style="stroke:var(--rs);fill:none" transform="rotate(0 40 40)"/>
+          <ellipse cx="40" cy="40" rx="12" ry="36" stroke-width="1" style="stroke:var(--rs);fill:none" transform="rotate(45 40 40)"/>
+          <ellipse cx="40" cy="40" rx="12" ry="36" stroke-width="1" style="stroke:var(--rs);fill:none" transform="rotate(90 40 40)"/>
+          <ellipse cx="40" cy="40" rx="12" ry="36" stroke-width="1" style="stroke:var(--rs);fill:none" transform="rotate(135 40 40)"/>
+          <circle cx="40" cy="40" r="22" stroke-width="1" style="stroke:var(--rs);fill:none"/>
+          <text x="40" y="45" text-anchor="middle" font-family="'Inter',sans-serif" font-size="14" font-weight="700" style="fill:var(--rt)">×</text>
+        </svg>
+      </div>
+      <span class="cert-eyebrow">CLOSED BETA · BY INVITATION</span>
+      <h1>Present your invitation</h1>
+      <p>Your invite code and your 22-character key are all it takes to create your identity and start signing.</p>
+      <div class="field">
+        <label for="invite-code">INVITE CODE</label>
+        <input id="invite-code" type="text" placeholder="VS-XXXX-XXXX" maxlength="12" autocomplete="off" spellcheck="false">
+        <div class="emsg" id="invite-code-error">Codes look like VS-XXXX-XXXX — check yours and try again</div>
+      </div>
+      <button class="btn" id="invite-verify-btn" style="width:100%">Verify invitation</button>
+      <div id="key-step">
+        <div class="field" style="margin-top:24px">
+          <label for="invite-key-input">NOW ENTER YOUR 22-CHARACTER KEY</label>
+          <div class="key-line">
+            <input id="invite-key-input" type="password" maxlength="22" placeholder="Enter your 22-character key" autocomplete="off" spellcheck="false">
+            <button class="toggle-btn" id="invite-key-toggle" type="button">SHOW</button>
+          </div>
+          <div class="key-meta"><span id="invite-key-counter">0 / 22</span><span>never leaves your browser</span></div>
+        </div>
+        <button class="btn" id="invite-sign-btn" disabled style="width:100%">Sign in with my key</button>
+      </div>
+      <p class="request-fine" style="margin-top:20px">Don't have a code? <a href="#/request">Request an invite — we review every request personally.</a></p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════ VIEW: #/request ══════════════════════ -->
+<div id="view-request" class="view">
+  <nav class="view-nav">
+    <a class="logo" href="#/"><div class="logo-mark">×</div><span>VERUS SIGN</span></a>
+    <div class="toggle-slot"></div>
+  </nav>
+  <div class="request-body">
+    <div class="request-inner">
+
+      <div id="step-1" class="step-panel active">
+        <span class="request-eyebrow">REQUEST AN INVITE · STEP 1 OF 2</span>
+        <h1>Tell us who you are</h1>
+        <p>Don't have an invite? No problem — we can give you one.</p>
+        <div class="choice-grid" role="radiogroup" aria-label="Choose your role">
+          <div class="choice-card" id="card-intermediary" data-value="intermediary" role="radio" aria-checked="false" tabindex="0">
+            <div class="choice-glyph">§</div><h3>I'm an intermediary</h3>
+            <p>I close deals between parties and I want contracts that guarantee my intermediation fee.</p>
+          </div>
+          <div class="choice-card" id="card-lawyer" data-value="lawyer" role="radio" aria-checked="false" tabindex="0">
+            <div class="choice-glyph">×</div><h3>I'm a lawyer</h3>
+            <p>I draft contracts and want to make them executable — and earn when they're used.</p>
+          </div>
+        </div>
+        <button class="btn" id="step1-continue" disabled style="width:100%">Continue</button>
+      </div>
+
+      <div id="step-2a" class="step-panel">
+        <span class="request-eyebrow">REQUEST AN INVITE · STEP 2 OF 2</span>
+        <button class="back-btn" id="step2a-back" type="button">← Back</button>
+        <h1>In which area?</h1>
+        <div class="chips" role="group" aria-label="Select your area">
+          <span class="chip" data-chip="Real estate">Real estate</span>
+          <span class="chip" data-chip="Car dealing">Car dealing</span>
+          <span class="chip" data-chip="Business brokerage">Business brokerage</span>
+          <span class="chip" data-chip="Remittance / money transfer">Remittance / money transfer</span>
+          <span class="chip" data-chip="Insurance">Insurance</span>
+          <span class="chip" data-chip="Freight &amp; logistics">Freight &amp; logistics</span>
+          <span class="chip" data-chip="Loans &amp; mortgages">Loans &amp; mortgages</span>
+          <span class="chip" data-chip="Escrow &amp; settlement">Escrow &amp; settlement</span>
+          <span class="chip" data-chip="Art, yachts &amp; aircraft">Art, yachts &amp; aircraft</span>
+          <span class="chip" data-chip="Recruiting / staffing">Recruiting / staffing</span>
+          <span class="chip" data-chip="Import–export">Import–export</span>
+          <span class="chip" data-chip="OTC / crypto desk">OTC / crypto desk</span>
+          <span class="chip chip-full" data-chip data-other>Other…</span>
+        </div>
+        <div id="other-field-wrap"><div class="field"><label for="other-area">YOUR AREA</label><input id="other-area" type="text" placeholder="Describe your area"></div></div>
+        <div class="field">
+          <label for="intermediary-email">EMAIL — WHERE WE SEND YOUR INVITE</label>
+          <input id="intermediary-email" type="email" placeholder="you@example.com">
+          <div class="emsg" id="intermediary-email-error">Enter a valid email address</div>
+        </div>
+        <button class="btn" id="step2a-submit" disabled style="width:100%">Send my request</button>
+      </div>
+
+      <div id="step-2b" class="step-panel">
+        <span class="request-eyebrow">REQUEST AN INVITE · STEP 2 OF 2</span>
+        <button class="back-btn" id="step2b-back" type="button">← Back</button>
+        <h1>Your credentials</h1>
+        <div class="field"><label for="lawyer-bar">BAR ADMISSION — BAR, STATE, YEAR</label><input id="lawyer-bar" type="text" placeholder="e.g. New York State Bar, 2014"><div class="emsg" id="lawyer-bar-error">Enter your bar admission — e.g. New York State Bar, 2014</div></div>
+        <div class="field"><label for="lawyer-linkedin">LINKEDIN PROFILE</label><input id="lawyer-linkedin" type="text" placeholder="linkedin.com/in/yourname"><div class="emsg" id="lawyer-linkedin-error">Enter the full URL — e.g. linkedin.com/in/jsmith</div></div>
+        <div class="field"><label for="lawyer-email">EMAIL</label><input id="lawyer-email" type="email" placeholder="you@example.com"><div class="emsg" id="lawyer-email-error">Enter a valid email address</div></div>
+        <div class="field"><label for="lawyer-bio">TELL US A BIT ABOUT YOU</label><textarea id="lawyer-bio" placeholder="I've been a licensed attorney in [state] since [year]. I practice in [areas]. I heard about Verus Sign through [source]."></textarea></div>
+        <button class="btn" id="step2b-submit" disabled style="width:100%">Send my request</button>
+        <p class="request-fine">Requests are reviewed personally. We only use your email to send the invite.</p>
+      </div>
+
+      <div id="step-confirm" class="step-panel step-confirm">
+        <div class="step-confirm-rosette">
+          <svg width="56" height="56" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <ellipse cx="40" cy="40" rx="12" ry="36" stroke-width="1" style="stroke:var(--rs);fill:none"/>
+            <ellipse cx="40" cy="40" rx="12" ry="36" stroke-width="1" style="stroke:var(--rs);fill:none" transform="rotate(45 40 40)"/>
+            <ellipse cx="40" cy="40" rx="12" ry="36" stroke-width="1" style="stroke:var(--rs);fill:none" transform="rotate(90 40 40)"/>
+            <ellipse cx="40" cy="40" rx="12" ry="36" stroke-width="1" style="stroke:var(--rs);fill:none" transform="rotate(135 40 40)"/>
+            <circle cx="40" cy="40" r="22" stroke-width="1" style="stroke:var(--rs);fill:none"/>
+            <text x="40" y="45" text-anchor="middle" font-family="'Inter',sans-serif" font-size="14" font-weight="700" style="fill:var(--accent)">×</text>
+          </svg>
+        </div>
+        <h1>Request received.</h1>
+        <p>We review every request personally. If it's a fit, your invite code arrives by email.</p>
+        <a href="#/">← Back to Verus Sign</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script>
+(function(){
+'use strict';
+
+/* ── THEME ─────────────────────────────────────────────────────────── */
+var root=document.documentElement;
+function applyTheme(t){
+  if(t==='light') root.setAttribute('data-theme','light');
+  else root.removeAttribute('data-theme');
+  try{localStorage.setItem('vs-theme',t);}catch(e){}
+}
+applyTheme((function(){try{return localStorage.getItem('vs-theme')||'dark';}catch(e){return 'dark';}}()));
+
+// Inject toggle into every .toggle-slot
+var tpl=document.getElementById('tpl-toggle');
+document.querySelectorAll('.toggle-slot').forEach(function(slot){
+  var btn=tpl.content.cloneNode(true);
+  slot.appendChild(btn);
+});
+document.addEventListener('click',function(e){
+  var btn=e.target.closest('.theme-toggle');
+  if(!btn) return;
+  applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');
+});
+
+/* ── ROUTING ────────────────────────────────────────────────────────── */
+function showRoute(hash){
+  var map={'#/':'view-main','#/invite':'view-invite','#/request':'view-request'};
+  var id=map[hash]||'view-main';
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
+  var el=document.getElementById(id);if(el)el.classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='view-request')resetRequest();
+}
+window.addEventListener('hashchange',function(){showRoute(window.location.hash||'#/');});
+showRoute(window.location.hash||'#/');
+
+/* ── HERO ───────────────────────────────────────────────────────────── */
+var heroInput=document.getElementById('hero-key-input');
+var heroCounter=document.getElementById('hero-counter');
+var heroToggle=document.getElementById('hero-toggle');
+var heroEnterBtn=document.getElementById('hero-enter-btn');
+if(heroInput)heroInput.addEventListener('input',function(){
+  var l=heroInput.value.length;
+  if(heroCounter)heroCounter.textContent=l+' / 22';
+  if(heroEnterBtn)heroEnterBtn.disabled=(l!==22);
+});
+if(heroToggle&&heroInput)heroToggle.addEventListener('click',function(){
+  if(heroInput.type==='password'){heroInput.type='text';heroToggle.textContent='HIDE';}
+  else{heroInput.type='password';heroToggle.textContent='SHOW';}
+});
+if(heroEnterBtn)heroEnterBtn.addEventListener('click',function(){window.location.hash='#/invite';});
+
+/* ── INVITE ─────────────────────────────────────────────────────────── */
+var inviteCodeInput=document.getElementById('invite-code');
+var inviteVerifyBtn=document.getElementById('invite-verify-btn');
+var keyStep=document.getElementById('key-step');
+var inviteKeyInput=document.getElementById('invite-key-input');
+var inviteKeyCounter=document.getElementById('invite-key-counter');
+var inviteKeyToggle=document.getElementById('invite-key-toggle');
+var inviteSignBtn=document.getElementById('invite-sign-btn');
+function fmtCode(r){var c=r.replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(c.length<=2)return c;if(c.length<=6)return c.slice(0,2)+'-'+c.slice(2);return c.slice(0,2)+'-'+c.slice(2,6)+'-'+c.slice(6,10);}
+function validCode(v){return /^VS-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v);}
+if(inviteCodeInput)inviteCodeInput.addEventListener('input',function(){inviteCodeInput.value=fmtCode(inviteCodeInput.value);hideErr(document.getElementById('invite-code-error'));});
+if(inviteVerifyBtn)inviteVerifyBtn.addEventListener('click',function(){
+  var v=inviteCodeInput?inviteCodeInput.value:'';
+  if(!validCode(v)){showErr(document.getElementById('invite-code-error'));return;}
+  hideErr(document.getElementById('invite-code-error'));
+  inviteVerifyBtn.disabled=true;inviteVerifyBtn.textContent='Verifying…';
+  setTimeout(function(){
+    var light=root.getAttribute('data-theme')==='light';
+    inviteVerifyBtn.textContent='Verified ✓';
+    inviteVerifyBtn.style.background=light?'#157a55':'#4ade80';
+    inviteVerifyBtn.style.color=light?'#fff':'#000';
+    if(keyStep)keyStep.classList.add('visible');
+  },900);
+});
+if(inviteKeyInput)inviteKeyInput.addEventListener('input',function(){
+  var l=inviteKeyInput.value.length;
+  if(inviteKeyCounter)inviteKeyCounter.textContent=l+' / 22';
+  if(inviteSignBtn)inviteSignBtn.disabled=(l!==22);
+});
+if(inviteKeyToggle&&inviteKeyInput)inviteKeyToggle.addEventListener('click',function(){
+  if(inviteKeyInput.type==='password'){inviteKeyInput.type='text';inviteKeyToggle.textContent='HIDE';}
+  else{inviteKeyInput.type='password';inviteKeyToggle.textContent='SHOW';}
+});
+
+/* ── REQUEST ────────────────────────────────────────────────────────── */
+var selectedRole=null;
+function resetRequest(){
+  selectedRole=null;showStep('step-1');
+  document.querySelectorAll('.choice-card').forEach(function(c){c.classList.remove('sel');c.setAttribute('aria-checked','false');});
+  var cont=document.getElementById('step1-continue');if(cont)cont.disabled=true;
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('sel');});
+  var ofw=document.getElementById('other-field-wrap');if(ofw)ofw.classList.remove('visible');
+  ['other-area','intermediary-email','lawyer-bar','lawyer-linkedin','lawyer-email','lawyer-bio'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+  ['intermediary-email-error','lawyer-bar-error','lawyer-linkedin-error','lawyer-email-error'].forEach(function(id){hideErr(document.getElementById(id));});
+  ['step2a-submit','step2b-submit'].forEach(function(id){var el=document.getElementById(id);if(el)el.disabled=true;});
+}
+function showStep(id){document.querySelectorAll('.step-panel').forEach(function(p){p.classList.remove('active');});var el=document.getElementById(id);if(el)el.classList.add('active');}
+document.querySelectorAll('.choice-card').forEach(function(card){
+  function sel(){
+    document.querySelectorAll('.choice-card').forEach(function(c){c.classList.remove('sel');c.setAttribute('aria-checked','false');});
+    card.classList.add('sel');card.setAttribute('aria-checked','true');selectedRole=card.dataset.value;
+    var cont=document.getElementById('step1-continue');if(cont)cont.disabled=false;
+  }
+  card.addEventListener('click',sel);
+  card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel();}});
+});
+var step1Continue=document.getElementById('step1-continue');
+if(step1Continue)step1Continue.addEventListener('click',function(){if(selectedRole==='intermediary')showStep('step-2a');else if(selectedRole==='lawyer')showStep('step-2b');});
+document.getElementById('step2a-back')&&document.getElementById('step2a-back').addEventListener('click',function(){showStep('step-1');});
+document.getElementById('step2b-back')&&document.getElementById('step2b-back').addEventListener('click',function(){showStep('step-1');});
+document.querySelectorAll('.chip').forEach(function(chip){
+  chip.addEventListener('click',function(){
+    chip.classList.toggle('sel');
+    if(chip.hasAttribute('data-other')){var ofw=document.getElementById('other-field-wrap');if(ofw){chip.classList.contains('sel')?ofw.classList.add('visible'):ofw.classList.remove('visible');}}
+    checkStep2a();
+  });
+});
+function isEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());}
+function checkStep2a(){
+  var em=document.getElementById('intermediary-email');
+  var ofw=document.getElementById('other-field-wrap');
+  var oa=document.getElementById('other-area');
+  var chipOk=document.querySelectorAll('.chip.sel').length>0||(ofw&&ofw.classList.contains('visible')&&oa&&oa.value.trim().length>0);
+  var btn=document.getElementById('step2a-submit');if(btn)btn.disabled=!(chipOk&&em&&isEmail(em.value));
+}
+var intEmail=document.getElementById('intermediary-email');
+if(intEmail)intEmail.addEventListener('input',function(){hideErr(document.getElementById('intermediary-email-error'));checkStep2a();});
+var otherArea=document.getElementById('other-area');if(otherArea)otherArea.addEventListener('input',checkStep2a);
+var step2aSubmit=document.getElementById('step2a-submit');
+if(step2aSubmit)step2aSubmit.addEventListener('click',function(){var em=document.getElementById('intermediary-email');if(!em||!isEmail(em.value)){showErr(document.getElementById('intermediary-email-error'));return;}showStep('step-confirm');});
+function checkStep2b(){
+  var b=document.getElementById('lawyer-bar'),l=document.getElementById('lawyer-linkedin'),e=document.getElementById('lawyer-email'),bi=document.getElementById('lawyer-bio');
+  var ok=b&&b.value.trim().length>3&&l&&l.value.trim().length>3&&e&&isEmail(e.value)&&bi&&bi.value.trim().length>10;
+  var btn=document.getElementById('step2b-submit');if(btn)btn.disabled=!ok;
+}
+['lawyer-bar','lawyer-linkedin','lawyer-email','lawyer-bio'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('input',function(){hideErr(document.getElementById(id+'-error'));checkStep2b();});});
+var step2bSubmit=document.getElementById('step2b-submit');
+if(step2bSubmit)step2bSubmit.addEventListener('click',function(){
+  var valid=true;
+  var b=document.getElementById('lawyer-bar'),l=document.getElementById('lawyer-linkedin'),e=document.getElementById('lawyer-email');
+  if(!b||b.value.trim().length<=3){showErr(document.getElementById('lawyer-bar-error'));valid=false;}
+  if(!l||l.value.trim().length<=3){showErr(document.getElementById('lawyer-linkedin-error'));valid=false;}
+  if(!e||!isEmail(e.value)){showErr(document.getElementById('lawyer-email-error'));valid=false;}
+  if(valid)showStep('step-confirm');
+});
+
+/* ── HELPERS ────────────────────────────────────────────────────────── */
+function showErr(el){if(el)el.classList.add('visible');}
+function hideErr(el){if(el)el.classList.remove('visible');}
+
+/* ── SCROLL ANIMATIONS ──────────────────────────────────────────────── */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.fade-up').forEach(function(el){io.observe(el);});
+}
+
+/* ── §2 WORD-SPLIT + STICKY PARALLAX ───────────────────────────────── */
+// Word-mask reveal on h2 inside each panel
+document.querySelectorAll('.hiw-txt h2').forEach(function(h){
+  h.innerHTML=h.textContent.trim().split(' ').map(function(w,i){
+    return '<span class="hw"><span class="hwi" style="transition-delay:'+(0.18+i*0.09)+'s">'+w+'</span></span>';
+  }).join(' ');
+});
+
+// Sticky parallax — same technique as index.html
+(function(){
+  var outers=document.querySelectorAll('[data-pxpanel]');
+  if(!outers.length||window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var triggered=new Set();
+  function tick(){
+    var vh=window.innerHeight;
+    outers.forEach(function(outer){
+      var panel=outer.querySelector('.hiw-panel');
+      var card=outer.querySelector('.mock-card');
+      var copy=outer.querySelector('.hiw-txt');
+      if(!panel) return;
+      var rect=outer.getBoundingClientRect();
+      var scrolled=-rect.top;
+      var total=outer.offsetHeight-vh;           // 200vh − 100vh = 100vh
+      var t=Math.max(0,Math.min(1,scrolled/total));
+      // card floats: starts 60px low, rises to 60px high (120px total travel)
+      if(card) card.style.transform='translateY('+(60-t*120).toFixed(1)+'px)';
+      // text drifts upward at 1/5 the rate — creates depth separation
+      if(copy) copy.style.transform='translateY('+(t*-24).toFixed(1)+'px)';
+      // trigger text animations once when panel is first active
+      if(t>0&&!triggered.has(outer)){
+        triggered.add(outer);
+        panel.classList.add('in');
+      }
+    });
+  }
+  window.addEventListener('scroll',tick,{passive:true});
+  tick();
+})();
+})();
+</script>
+</body>
+</html>
